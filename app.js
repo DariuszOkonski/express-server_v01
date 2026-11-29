@@ -57,10 +57,12 @@ User.sequelize
     if (!user) {
       User.create({ name: "Max", email: "test@test.com" });
     }
-
-    return Promise.resolve(user);
+    return user;
   })
-  .then(() => {
+  .then((user) => {
+    return user.createCart();
+  })
+  .then((cart) => {
     app.listen(3000);
   })
   .catch((err) => {
